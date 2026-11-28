@@ -1,26 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["snap/snapcraft.yaml"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+zizmor_version=\"(?<currentValue>[^\"]+)\""
-      ],
-      "versioningTemplate": "semver"
-    }
+    "github>barryprice/renovate-config:snaps"
   ],
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
-      "pinDigests": true
-    },
-    {
-      "matchDepNames": ["zizmorcore/zizmor"],
+      "matchDepNames": [
+        "zizmorcore/zizmor"
+      ],
       "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/"
     }
   ]
